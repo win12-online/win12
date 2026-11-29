@@ -135,6 +135,7 @@ toggletheme() 切换主题
     <link rel="stylesheet" href="apps/style/word.css" />
     <link rel="stylesheet" href="apps/style/copilot.css" />
     <link rel="stylesheet" href="apps/style/recognition.css" />
+    <link rel="stylesheet" href="apps/style/regedit.css" />
 
     <link rel="manifest" href="pwa/manifest.json" />
     <link rel="shortcut icon" href="./pwa/logo.png" type="image/x-icon" />
@@ -924,6 +925,19 @@ toggletheme() 切换主题
           >
             <img src="icon/word.svg" />
             <p data-i18n="word.name">Word Preview</p>
+          </a>
+          <a
+            oncontextmenu="
+              return showcm(event, 'smlapp', ['regedit', '注册表编辑器']);
+            "
+            
+            onclick="
+              openapp('regedit');
+              hide_startmenu();
+            "
+          >
+            <img src="icon/regedit.svg" />
+            <p data-i18n="regedit.name">注册表编辑器</p>
           </a>
           <p class="text" data-i18n="stmenu-webapp">Web 应用</p>
           <a

@@ -1,0 +1,159 @@
+#win-regedit {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+
+#win-regedit .reg-toolbar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--hr);
+}
+
+#win-regedit .reg-toolbar button, .reg-import {
+  border: 1px solid var(--hr);
+  background: linear-gradient(90deg, var(--theme-1), var(--theme-2));
+  color: white;
+  border-radius: var(--radius-2xl);
+  padding: 6px 11px;
+  cursor: pointer;
+  font: inherit;
+}
+
+#win-regedit .reg-toolbar button:hover, .reg-import:hover {
+  background: linear-gradient(90deg, var(--hover-b), var(--hover-b));
+}
+
+#win-regedit .reg-import {
+  position: relative;
+  overflow: hidden;
+}
+
+#win-regedit .reg-import input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+#win-regedit .reg-address {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--hr);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#win-regedit .reg-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#win-regedit .reg-layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 34%) 1fr;
+  flex: 1;
+  min-height: 0;
+}
+
+#win-regedit .reg-layout aside {
+  overflow: auto;
+  border-right: 1px solid var(--hr);
+  padding: 8px;
+}
+
+#win-regedit .reg-tree, .reg-tree ul {
+  list-style: none;
+  padding-left: 14px;
+  margin: 0;
+}
+
+#win-regedit .reg-tree {
+  padding-left: 0;
+}
+
+#win-regedit .reg-tree-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 5px 7px;
+  border-radius: var(--radius-2xl);
+  white-space: nowrap;
+  cursor: pointer;
+  font: inherit;
+}
+
+#win-regedit .reg-tree-item:hover {
+  background: var(--bgul);
+}
+
+#win-regedit .reg-tree-item.selected {
+  background: linear-gradient(90deg, var(--theme-1), var(--theme-2));
+  color: white;
+}
+
+#win-regedit .reg-values {
+  overflow: auto;
+  padding: 8px;
+}
+
+#win-regedit .reg-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 110px minmax(100px, 1.5fr) 28px;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--hr);
+  overflow-wrap: anywhere;
+}
+
+#win-regedit .reg-head {
+  font-weight: 600;
+  background: var(--bgul);
+}
+
+#win-regedit .reg-row button {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+#win-regedit .reg-status {
+  margin: 0;
+  padding: 6px 12px;
+  border-top: 1px solid var(--hr);
+  font-size: 12px;
+  opacity: .7;
+}
+
+@media(max-width:600px) {
+  #win-regedit .reg-layout {
+    grid-template-columns: minmax(125px, 38%) 1fr;
+  }
+
+  #win-regedit .reg-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  #win-regedit .reg-head {
+    display: none;
+  }
+}
+
+#win-regedit .reg-delete {
+  width: 32px;
+  height: 32px;
+}

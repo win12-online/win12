@@ -2601,6 +2601,11 @@ let apps = {
               ico: 'icon/files/ppt.png',
               command: '',
             },
+            {
+              name: '注册表备份.reg',
+              ico: 'icon/files/reg.svg',
+              command: "openapp('regedit')",
+            },
           ],
         },
       },
@@ -3939,6 +3944,104 @@ Micrȯsoft Windows [版本 12.0.39035.7324]
       );
       $('.window.word>.pages>.home').removeClass('show');
       $('.window.word>.pages>.edit').addClass('show');
+    },
+  },
+  regedit: {
+    storageKey: 'win12-regedit-data',
+    data: null,
+    selectedPath: 'HKEY_CURRENT_USER',
+    init: () => {
+      const defaults = {
+        'HKEY_CLASSES_ROOT': {},
+        'HKEY_CURRENT_USER': { Software: { 'Win12': { Version: { __values: [{ name: 'ProductVersion', type: 'REG_SZ', data: '12.0' }] } } } },
+        'HKEY_LOCAL_MACHINE': { SOFTWARE: { Microsoft: { Windows: { CurrentVersion: { __values: [{ name: 'ProductVersion', type: 'REG_SZ', data: '12.0' }] } } } } },
+        'HKEY_USERS': {},
+        'HKEY_CURRENT_CONFIG': {},
+      };
+      try {
+        apps.regedit.data = JSON.parse(localStorage.getItem(apps.regedit.storageKey)) || defaults;
+      } catch (_) {
+        apps.regedit.data = defaults;
+      }
+      apps.regedit.render();
+    },
+    save: () => localStorage.setItem(apps.regedit.storageKey, JSON.stringify(apps.regedit.data)),
+    pathParts: (path) => path.split('\\').filter(Boolean),
+    getNode: (path, create = false) => {
+      let node = apps.regedit.data;
+      for (const part of apps.regedit.pathParts(path)) {
+        if (!node[part] && create) node[part] = {};
+        node = node && node[part];
+      }
+      return node;
+    },
+    render: () => {
+      const data = apps.regedit.data || {};
+      const path = apps.regedit.selectedPath;
+      const rootNames = Object.keys(data);
+      const tree = (name, node, fullPath) => {
+        const children = Object.keys(node || {}).filter(k => k !== '__values');
+        return `<li><button class="reg-tree-item ${path === fullPath ? 'selected' : ''}" onclick="apps.regedit.select('${apps.regedit.escape(fullPath)}')"><span>▸</span> ${apps.regedit.escape(name)}</button>${children.length ? `<ul>${children.map(k => tree(k, node[k], fullPath + '\\\\' + k)).join('')}</ul>` : ''}</li>`;
+      };
+      const node = apps.regedit.getNode(path) || {};
+      const values = Array.isArray(node.__values) ? node.__values : [];
+      $('#win-regedit .reg-tree').html(rootNames.map(k => tree(k, data[k], k)).join(''));
+      $('#win-regedit .reg-path').text(path);
+      $('#win-regedit .reg-values').html(`<div class="reg-row reg-head"><span>名称</span><span>类型</span><span>资料</span></div>${values.map((v, i) => `<div class="reg-row"><span>${apps.regedit.escape(v.name)}</span><span>${apps.regedit.escape(v.type)}</span><span>${apps.regedit.escape(v.data)}</span><image onclick="apps.regedit.removeValue(${i})" title="删除" src="apps/icons/whiteboard/delete.png" class="reg-delete"></image></div>`).join('')}`);
+    },
+    escape: (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+    select: (path) => { apps.regedit.selectedPath = path; apps.regedit.render(); },
+    addKey: () => {
+      const name = prompt('輸入新的機碼名稱');
+      if (!name || /[\\\\/]/.test(name)) return;
+      const node = apps.regedit.getNode(apps.regedit.selectedPath, true);
+      if (node[name]) return alert('此機碼已存在');
+      node[name] = {}; apps.regedit.save(); apps.regedit.render();
+    },
+    addValue: () => {
+      const name = prompt('數值名稱', 'New Value');
+      if (name === null) return;
+      const type = prompt('數值類型（REG_SZ、REG_DWORD、REG_QWORD、REG_BINARY、REG_MULTI_SZ、REG_EXPAND_SZ）', 'REG_SZ');
+      if (!type) return;
+      const value = prompt('數值資料', '');
+      if (value === null) return;
+      const node = apps.regedit.getNode(apps.regedit.selectedPath, true);
+      node.__values = node.__values || [];
+      node.__values.push({ name, type: type.toUpperCase(), data: value });
+      apps.regedit.save(); apps.regedit.render();
+    },
+    removeValue: (index) => {
+      const node = apps.regedit.getNode(apps.regedit.selectedPath);
+      if (!node || !node.__values || !confirm('確定刪除此數值？')) return;
+      node.__values.splice(index, 1); apps.regedit.save(); apps.regedit.render();
+    },
+    deleteKey: () => {
+      const path = apps.regedit.selectedPath;
+      if (!path.includes('\\\\') || !confirm('確定刪除此機碼及其子機碼？')) return;
+      const parts = apps.regedit.pathParts(path), name = parts.pop();
+      const parent = apps.regedit.getNode(parts.join('\\\\'));
+      if (parent) delete parent[name];
+      apps.regedit.selectedPath = parts.join('\\\\');
+      apps.regedit.save(); apps.regedit.render();
+    },
+    export: () => {
+      const blob = new Blob([JSON.stringify(apps.regedit.data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = 'win12-registry.json'; a.click(); URL.revokeObjectURL(url);
+    },
+    import: (input) => {
+      const file = input.files && input.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error();
+          apps.regedit.data = parsed; apps.regedit.selectedPath = Object.keys(parsed)[0] || '';
+          apps.regedit.save(); apps.regedit.render();
+        } catch (_) { alert('檔案格式錯誤，無法匯入'); }
+        input.value = '';
+      };
+      reader.readAsText(file);
     },
   },
 };
