@@ -26,4 +26,5 @@ const icon = {
   'code-editor': 'vscode.png',
   mediaplayer: 'files/vidio.png',
   pdfviewer: 'files/pdf.svg',
+  regedit: 'regedit.svg',
 };

@@ -73,6 +73,11 @@ let taskmgrTasks = [
     link: 'vscode',
   },
   {
+    name: '注册表编辑器',
+    icon: 'icon/regedit.svg',
+    link: 'regedit',
+  },
+  {
     name: 'System',
   },
   {

@@ -886,6 +886,34 @@ const windowMarkup = `	<div class="window defender" data-min-width="800" style="
 			</div>
 		</div>
 	</div>
+	<div class="window regedit">
+    <div class="resize-bar"></div>
+    <div class="titbar">
+      <img src="icon/regedit.svg" class="icon">
+      <p>注册表编辑器</p>
+      <div>
+        <a class="a wbtg red" onclick="hidewin('regedit')"><i class="bi bi-x-lg"></i></a>
+        <a class="a wbtg max" onclick="maxwin('regedit')"><i class="bi bi-app"></i></a>
+        <a class="a wbtg" onclick="minwin('regedit')"><i class="bi bi-dash-lg"></i></a>
+      </div>
+    </div>
+    <div class="loadback"><img src="icon/regedit.svg" class="icon"></div>
+    <div class="content" id="win-regedit">
+      <div class="reg-toolbar">
+        <button onclick="apps.regedit.addKey()">新建机码</button>
+        <button onclick="apps.regedit.addValue()">新建数值</button>
+        <button onclick="apps.regedit.deleteKey()">删除机码</button>
+        <button onclick="apps.regedit.export()">导出</button>
+        <label class="reg-import">导入<input type="file" accept=".json,application/json" onchange="apps.regedit.import(this)"></label>
+      </div>
+      <div class="reg-address"><span>计算机</span><span>›</span><span class="reg-path"></span></div>
+      <div class="reg-layout">
+        <aside><ul class="reg-tree"></ul></aside>
+        <section class="reg-values"><div class="reg-row reg-head"><span>名称</span><span>类型</span><span>数据</span></div></section>
+      </div>
+      <p class="reg-status">注册表编辑器 · 修改内容保存在本机浏览器中</p>
+    </div>
+  </div>
 	<div class="window calc">
 		<div class="titbar">
 			<img src="icon/calc.svg" class="icon">
@@ -1043,6 +1071,11 @@ const windowMarkup = `	<div class="window defender" data-min-width="800" style="
 			<div class="cnt update update-web">
 				<h1 class="tit" data-i18n="about.update.name"><span></span>更新记录</h1>
 				<div style="margin-left: 20px;">
+					<details><summary><span>v10.2.5</span> 注册表又回来啦！</summary><p>
+						&emsp;&emsp;-(更新来自 @biaogexiong)<br>
+						&emsp;&emsp;-新增注册表程序<br>
+						&emsp;&emsp;-在系统D槽中新增“注册表备份.reg”<br>
+					</p></details>
 					<details><summary><span>v10.2.4</span> 新增《Copliot 用户协议》和《Copliot 隐私政策》</summary><p>
 						&emsp;&emsp;-(更新来自 @tangyuan0821)<br>
 						&emsp;&emsp;-我们添加了《Copliot 用户协议》与《Copliot 隐私政策》，现已生效
