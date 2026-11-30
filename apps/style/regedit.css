@@ -15,7 +15,8 @@
   border-bottom: 1px solid var(--hr);
 }
 
-#win-regedit .reg-toolbar button, .reg-import {
+#win-regedit .reg-toolbar button,
+.reg-import {
   border: 1px solid var(--hr);
   background: linear-gradient(90deg, var(--theme-1), var(--theme-2));
   color: white;
@@ -25,7 +26,8 @@
   font: inherit;
 }
 
-#win-regedit .reg-toolbar button:hover, .reg-import:hover {
+#win-regedit .reg-toolbar button:hover,
+.reg-import:hover {
   background: linear-gradient(90deg, var(--hover-b), var(--hover-b));
 }
 
@@ -70,7 +72,8 @@
   padding: 8px;
 }
 
-#win-regedit .reg-tree, .reg-tree ul {
+#win-regedit .reg-tree,
+.reg-tree ul {
   list-style: none;
   padding-left: 14px;
   margin: 0;
@@ -135,10 +138,10 @@
   padding: 6px 12px;
   border-top: 1px solid var(--hr);
   font-size: 12px;
-  opacity: .7;
+  opacity: 0.7;
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
   #win-regedit .reg-layout {
     grid-template-columns: minmax(125px, 38%) 1fr;
   }
