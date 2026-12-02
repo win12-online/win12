@@ -3206,38 +3206,7 @@ toggletheme() 切换主题
 
     <!-- 数据与引导层，全部早于 desktop.js。顺序是承重的；startup 在本地模块就绪后启动 shell，
 	     不等待后面的可选 CDN 脚本： -->
-    <!--   languages → i18n-boot（定义 lang/isTauriApp）→ 依赖它们求值的三张表 -->
-    <script defer src="data/languages.js"></script>
-    <!-- 窗口标记必须最早注入：
-	     ① 早于 i18n-boot.js —— loadlang() 的回调只遍历一次 [data-i18n]，窗口没进 DOM 就拿不到翻译
-	     ② 早于 module/window.js —— 它在解析期把 .window 与 .window>.titbar 按下标配对绑定拖拽 -->
-    <script defer src="data/window-templates.js"></script>
-    <script defer src="scripts/mount-windows.js"></script>
-    <script defer src="scripts/i18n-boot.js"></script>
-    <script defer src="data/app-icons.js"></script>
-    <script defer src="data/context-menus.js"></script>
-    <script defer src="data/notices.js"></script>
-    <script defer src="data/dock-panels.js"></script>
-    <script defer src="scripts/terminal-eggs.js"></script>
-    <script defer src="scripts/terminal.js"></script>
-    <script defer src="data/tasks.js"></script>
-    <script defer src="scripts/utils.js"></script>
-
-    <script defer src="scripts/edge-bookmarks.js"></script>
-    <script defer src="scripts/edge-address.js"></script>
-    <script defer src="module/shared.js"></script>
-    <script defer src="module/apps.js"></script>
-    <script defer src="tauri/tauri_api.js"></script>
-    <script defer src="desktop.js"></script>
-    <script defer src="scripts/webgl.js"></script>
-    <script defer src="module/window.js"></script>
-    <script defer src="module/widget.js"></script>
-    <script src="module/nowPlaying.js"></script>
-    <script defer src="module/tab.js"></script>
-
-    <script defer src="scripts/news.js"></script>
-    <script defer src="scripts/lunar.js"></script>
-    <script defer src="scripts/startup.js"></script>
+    <script defer src="data/loader.js"></script>
     <script
       defer
       src="https://unpkg.com/pyodide@0.23.4/pyodide.js"
