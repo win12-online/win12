@@ -71,6 +71,43 @@ var news = {
         }
       },
     },
+    {
+      name: 'AlaricHolt677 News',
+      description: 'AlaricHolt677 community news',
+      url: 'https://alaricholt677.github.io/news/news.json',
+      async getData() {
+        try {
+          const response = await fetch(this.url);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          if (!Array.isArray(data.articles)) {
+            return {
+              status: 'error',
+              message: 'The response did not contain an articles array',
+            };
+          }
+          return {
+            status: 'success',
+            data: data.articles.map((article) => ({
+              title: article.name || article.title || 'Untitled article',
+              author: 'AlaricHolt677',
+              category: Array.isArray(article.tags) ? article.tags.join(', ') : '',
+              image: article.imageURL || article.image || '',
+              url:
+                'data:text/plain;charset=utf-8,' +
+                encodeURIComponent(article.content || ''),
+            })),
+          };
+        } catch (error) {
+          return {
+            status: 'error',
+            error: error,
+          };
+        }
+      },
+    },
   ],
   setupExecuted: false,
   selectedSource: 0,
