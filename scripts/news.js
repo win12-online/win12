@@ -93,7 +93,9 @@ var news = {
             data: data.articles.map((article) => ({
               title: article.name || article.title || 'Untitled article',
               author: 'AlaricHolt677',
-              category: Array.isArray(article.tags) ? article.tags.join(', ') : '',
+              category: Array.isArray(article.tags)
+                ? article.tags.join(', ')
+                : '',
               image: article.imageURL || article.image || '',
               url:
                 'data:text/plain;charset=utf-8,' +
