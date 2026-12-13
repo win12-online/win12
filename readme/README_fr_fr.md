@@ -195,5 +195,4 @@ Veuillez inclure des informations de contact détaillées lors de votre correspo
 Nous proposons plusieurs groupes permettant aux utilisateurs et aux contributeurs d'échanger.
 
 - [Microsoft Teams](https://teams.live.com/l/invite/FEA0yrNkE_bAn-ddwI)
-- [TailChat](https://nightly.paw.msgbyte.com/invite/PRdJ34zo) (expérimental, inactif)
 - [Nerimity](https://nerimity.com/i/w2lvf) (expérimental)

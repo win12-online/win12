@@ -211,5 +211,4 @@ Please include detailed contact information when writing so we can reply.
 We provide several groups for users and contributors to communicate.
 
 - [Microsoft Teams](https://teams.live.com/l/invite/FEA0yrNkE_bAn-ddwI)
-- [TailChat](https://nightly.paw.msgbyte.com/invite/PRdJ34zo) (experimental, inactive)
 - [Nerimity](https://nerimity.com/i/w2lvf) (experimental)
