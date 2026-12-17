@@ -195,5 +195,4 @@ Windows12 網頁版的媒體檔案內容（圖形作品、美術作品、視聽�
 我們提供多個供用戶、貢獻者交流的交流群。
 
 - [Microsoft Teams](https://teams.live.com/l/invite/FEA0yrNkE_bAn-ddwI)
-- [TailChat](https://nightly.paw.msgbyte.com/invite/PRdJ34zo)（實驗性，不活躍）
 - [Nerimity](https://nerimity.com/i/w2lvf)（實驗性）

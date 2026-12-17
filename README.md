@@ -221,4 +221,3 @@ Win12 Online 中部分独立创作的媒体文件内容（图形作品、美术�
 
 - [Nerimity](https://nerimity.com/i/w2lvf)
 - [Microsoft Teams](https://teams.live.com/l/invite/FEA0yrNkE_bAn-ddwI)（不活跃）
-- [TailChat](https://nightly.paw.msgbyte.com/invite/PRdJ34zo)（实验性，不活跃）
