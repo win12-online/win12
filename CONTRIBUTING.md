@@ -14,7 +14,7 @@
 
 2. 然后 Fork 本仓库，将其 Clone 到本地。
 
-3. 在本地进行修改，使用 [Prettier](https://prettier.io/) 格式化后 Commit。（请尽量一次 Commit 提交全部内容。可以追加 Commits，但尽量不要频繁提交内容较少的 Commits。）
+3. 在本地进行修改，运行 `npm ci` 安装项目锁定的 [Prettier](https://prettier.io/) 版本，再使用 `npm run format` 格式化后 Commit。（请尽量一次 Commit 提交全部内容。可以追加 Commits，但尽量不要频繁提交内容较少的 Commits。）
 
 4. 将修改推送到您的仓库
 
@@ -58,7 +58,7 @@
 
 - 若贡献中包含 AI 生成内容，请务必遵循 [AI 辅助工具使用及披露约定](readme/legal/ai-tool-usage-and-disclosure-guidelines.md) 进行声明；原则上，未按要求披露的 PR 可能被拒绝或要求修改。
 
-- 在开发时，请参考 [中文文案排版指北](https://github.com/sparanoid/chinese-copywriting-guidelines) 中推荐的写作风格撰写文本。另外请注意，我们使用 [autocorrect](https://github.com/huacnlee/autocorrect) 进行自动检查。原则上，未通过检查的 PR 将不会被合并。
+- 在开发时，请参考 [中文文案排版指北](https://github.com/sparanoid/chinese-copywriting-guidelines) 中推荐的写作风格撰写文本。另外请注意，我们使用 [autocorrect](https://github.com/huacnlee/autocorrect) 对文档等非源代码文件进行自动检查（源代码、生成快照与翻译子模块已忽略，原因见 `.autocorrectignore`）。原则上，未通过检查的 PR 将不会被合并。
 
 - 您在贡献时需注意，若您将其他来源的文字内容引入本项目，或将这些文字内容经过改编、汇编后引入本项目。相关文字内容应采用与 CC BY-SA 4.0 单向或双向兼容的许可协议（例如：CC BY-SA 许可协议的 2.0 版本至 4.0 版本、CC BY 许可协议的所有版本、自由艺术许可证的 1.3 版本）进行许可；此外，您需要根据相应许可协议要求为相关文字内容的作者署名；不应将采用与 CC BY-SA 4.0 不兼容许可协议（例如：CC BY-SA 1.0，CC BY-NC-SA 许可协议的所有版本）的文字内容引入本项目。
 
@@ -95,7 +95,8 @@
 
 4. 对 JS 文件的规定
    1. 请使用 [Prettier](https://prettier.io/) 格式化代码
-      （按照项目根目录下的 `.prettierrc` 配置文件）
+      （按照项目根目录下的 `.prettierrc` 配置文件）。运行 `npm ci` 后使用
+      `npm run format`，不要依赖编辑器自带的 Prettier 版本，否则格式可能与 CI 不一致。
 
    2. 对于函数名及变量命名，请使用驼峰式命名法，如：
       - isLoaded

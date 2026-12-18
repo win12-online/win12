@@ -1,0 +1,10 @@
+# AutoCorrect's JavaScript parser mistakes `<` comparisons for HTML and then
+# rewrites CJK object keys as full-width punctuation (for example `用户: {`
+# becomes `用户：{`), which breaks the code. Only lint prose files instead.
+*.js
+
+# Generated regression snapshots contain embedded page markup.
+/tools/regress/snapshots/
+
+# Translations live in a separate repository (checked out as a submodule).
+/lang/

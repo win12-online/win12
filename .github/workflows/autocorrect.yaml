@@ -18,6 +18,8 @@ jobs:
           fetch-depth: 0
       - name: Setup Nix
         uses: nixbuild/nix-quick-install-action@1f095fee853b33114486cfdeae62fa099cda35a9 # v33
+      # Pin nixpkgs so a new AutoCorrect release cannot change the check's
+      # results (and break unrelated PRs) without a commit here.
       - name: AutoCorrect check
         run: |
           files=$(git diff --diff-filter=AM --name-only ${{ github.event.pull_request.base.sha }})
@@ -25,7 +27,7 @@ jobs:
             echo "No files to check."
             exit 0
           fi
-          nix run nixpkgs#autocorrect -- \
+          nix run github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#autocorrect -- \
           --lint \
           --no-diff-bg-color \
           $files
